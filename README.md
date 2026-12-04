@@ -22,6 +22,9 @@ First Host       10.1.1.77
 Last Host        10.1.1.78
 ```
 
+Add `--check IP` to test whether an address is inside the network:
+`python subnet_calc.py 192.168.1.0/24 --check 192.168.1.50`.
+
 It also accepts IPv6, for example `python subnet_calc.py 2001:db8::/64`.
 
 ## How to run it
@@ -77,4 +80,4 @@ git push -u origin my-change   # then open a pull request on GitHub
 
 1. Add a `--split 26` option that splits a network into smaller subnets.
 2. Read a list of networks from a file and print them all.
-3. Check whether an IP address belongs to a given network.
+3. Show the result as JSON with a `--json` option.
