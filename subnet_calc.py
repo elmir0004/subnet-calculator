@@ -8,6 +8,8 @@ import argparse
 import ipaddress
 import sys
 
+__version__ = "1.1.0"
+
 
 def subnet_info(cidr):
     """Return a dict with the key facts about a network like '10.0.0.0/24'."""
@@ -38,6 +40,7 @@ def contains(cidr, ip):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Simple IPv4/IPv6 subnet calculator")
     parser.add_argument("network", help="network in CIDR form, e.g. 192.168.1.0/24")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--check", metavar="IP", help="also say whether this IP is inside the network")
     args = parser.parse_args(argv)
 
