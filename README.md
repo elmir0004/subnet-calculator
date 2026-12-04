@@ -22,6 +22,11 @@ First Host       10.1.1.77
 Last Host        10.1.1.78
 ```
 
+Add `--check IP` to test whether an address is inside the network:
+`python subnet_calc.py 192.168.1.0/24 --check 192.168.1.50`.
+
+Show the version with `python subnet_calc.py --version`.
+
 It also accepts IPv6, for example `python subnet_calc.py 2001:db8::/64`.
 
 ## How to run it
@@ -48,6 +53,7 @@ python -m unittest
 | `subnet_calc.py` | The program. `subnet_info()` does the math, `main()` handles the command line. |
 | `tests/test_subnet_calc.py` | Automatic checks that the math is right. |
 | `README.md` | This page. GitHub shows it on the front page of the repo. |
+| `CHANGELOG.md` | A list of what changed in each version. |
 | `.gitignore` | Files Git should never save (Python cache files). |
 
 ## How GitHub works (the short version)
@@ -77,4 +83,4 @@ git push -u origin my-change   # then open a pull request on GitHub
 
 1. Add a `--split 26` option that splits a network into smaller subnets.
 2. Read a list of networks from a file and print them all.
-3. Check whether an IP address belongs to a given network.
+3. Show the result as JSON with a `--json` option.

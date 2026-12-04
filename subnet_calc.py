@@ -8,6 +8,8 @@ import argparse
 import ipaddress
 import sys
 
+__version__ = "1.1.0"
+
 
 def subnet_info(cidr):
     """Return a dict with the key facts about a network like '10.0.0.0/24'."""
@@ -30,9 +32,16 @@ def subnet_info(cidr):
     return info
 
 
+def contains(cidr, ip):
+    """Return True if the IP address is inside the network."""
+    return ipaddress.ip_address(ip) in ipaddress.ip_network(cidr, strict=False)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Simple IPv4/IPv6 subnet calculator")
     parser.add_argument("network", help="network in CIDR form, e.g. 192.168.1.0/24")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument("--check", metavar="IP", help="also say whether this IP is inside the network")
     args = parser.parse_args(argv)
 
     try:
@@ -43,6 +52,14 @@ def main(argv=None):
 
     for key, value in info.items():
         print(f"{key.replace('_', ' ').title():<16} {value}")
+
+    if args.check:
+        try:
+            inside = contains(args.network, args.check)
+        except ValueError as err:
+            print(f"Error: {err}", file=sys.stderr)
+            return 1
+        print(f"{'Contains ' + args.check:<16} {'yes' if inside else 'no'}")
     return 0
 
 

@@ -1,6 +1,6 @@
 import unittest
 
-from subnet_calc import subnet_info
+from subnet_calc import contains, subnet_info
 
 
 class TestSubnetInfo(unittest.TestCase):
@@ -16,6 +16,10 @@ class TestSubnetInfo(unittest.TestCase):
         info = subnet_info("10.1.1.77/30")
         self.assertEqual(info["network"], "10.1.1.76")
         self.assertEqual(info["usable_hosts"], 2)
+
+    def test_contains(self):
+        self.assertTrue(contains("192.168.10.0/24", "192.168.10.200"))
+        self.assertFalse(contains("192.168.10.0/24", "192.168.11.1"))
 
 
 if __name__ == "__main__":
